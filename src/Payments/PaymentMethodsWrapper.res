@@ -32,6 +32,8 @@ let make = (~paymentMethodName: string) => {
     })
     ->Option.getOr(RedirectToURL)
   let fullName = Recoil.useRecoilValueFromAtom(userFullName)
+  let billingName = Recoil.useRecoilValueFromAtom(userBillingName)
+  let bankAccountNumber = Recoil.useRecoilValueFromAtom(userBankAccountNumber)
   let email = Recoil.useRecoilValueFromAtom(userEmailAddress)
   let currency = Recoil.useRecoilValueFromAtom(userCurrency)
   let (country, _) = Recoil.useRecoilState(userCountry)
@@ -80,6 +82,8 @@ let make = (~paymentMethodName: string) => {
             ~paymentMethodType=paymentMethodName,
             ~country=countryCode.isoAlpha2,
             ~fullName=fullName.value,
+            ~billingName=billingName.value,
+            ~bankAccountNumber=bankAccountNumber.value,
             ~email=email.value,
             ~bank=bank.value,
             ~blikCode=blikCode.value->removeHyphen,
@@ -113,6 +117,8 @@ let make = (~paymentMethodName: string) => {
     requiredFieldsBody,
     areRequiredFieldsValid,
     sdkAuthorization,
+    billingName,
+    bankAccountNumber,
   ))
   useSubmitPaymentData(submitCallback)
   let paymentMethod = paymentMethodDetails.methodType

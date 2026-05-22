@@ -49,6 +49,7 @@ const devServer = {
   ],
   headers: {
     "Cache-Control": "must-revalidate",
+    "Cross-Origin-Resource-Policy": "cross-origin",
   },
 };
 

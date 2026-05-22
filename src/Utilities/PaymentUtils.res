@@ -34,6 +34,7 @@ let paymentListLookupNew = (
     "kakao_pay",
     "gcash",
     "momo",
+    "bidv",
     "touch_n_go",
     "mifinity",
     "bluecode",

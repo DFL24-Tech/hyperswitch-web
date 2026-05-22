@@ -46,13 +46,13 @@ app.get("/urls", limiter, (req, res) => {
 });
 
 const paymentData = {
-  currency: "USD",
-  amount: 2999,
+  currency: "VND",
+  amount: 600000,
   order_details: [
     {
       product_name: "Apple iPhone 15",
       quantity: 1,
-      amount: 2999,
+      amount: 600000,
     },
   ],
   confirm: false,
@@ -105,8 +105,8 @@ const paymentData = {
 
 const paymentDataRequestV2 = {
   amount_details: {
-    currency: "USD",
-    order_amount: 6540,
+    currency: "VND",
+    order_amount: 6540000,
   },
 };
 

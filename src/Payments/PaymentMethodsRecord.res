@@ -510,6 +510,13 @@ let getPaymentMethodsFields = (~localeString: LocaleStringTypes.localeStrings) =
     miniIcon: None,
   },
   {
+    paymentMethodName: "bidv",
+    icon: Some(icon("bidv", ~size=19)),
+    displayName: localeString.payment_methods_bidv,
+    fields: [BankAccountNumber, BillingName, InfoElement],
+    miniIcon: None,
+  },
+  {
     paymentMethodName: "touch_n_go",
     icon: Some(icon("touch_n_go", ~size=19)),
     displayName: localeString.payment_methods_touch_n_go,
@@ -727,7 +734,7 @@ let getPaymentMethodsFieldTypeFromString = (str, isBancontact) => {
   | ("user_cnpj", _) => PixCNPJ
   | ("user_pix_key", _) => PixKey
   | ("user_bank_account_number", _) => BankAccountNumber
-  | ("user_iban", _) => BankAccountNumber
+  | ("user_iban", _) => IBAN
   | ("user_source_bank_account_id", _) => SourceBankAccountId
   | ("user_social_security_number", _) => DocumentNumber
   | _ => None
