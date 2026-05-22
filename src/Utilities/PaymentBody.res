@@ -884,6 +884,33 @@ let revolutPayBody = () => {
     ("payment_method_data", paymentMethodData),
   ]
 }
+let bidvBody = (~bankAccountNumber, ~billingName) => {
+  open Utils
+  let nameParts = billingName->String.split(" ")
+  let firstName = nameParts->Array.get(0)->Option.getOr("")
+  let lastName = nameParts->Array.slice(~start=1, ~end=nameParts->Array.length)->Array.join(" ")
+  let bidvRedirectData =
+    [("bank_code", bankAccountNumber->JSON.Encode.string)]->getJsonFromArrayOfJson
+  let bankTransferData = [("bidv_redirect", bidvRedirectData)]->getJsonFromArrayOfJson
+  let billingData =
+    [
+      (
+        "address",
+        [
+          ("first_name", firstName->JSON.Encode.string),
+          ("last_name", lastName->JSON.Encode.string),
+        ]->getJsonFromArrayOfJson,
+      ),
+    ]->getJsonFromArrayOfJson
+  let paymentMethodData =
+    [("bank_transfer", bankTransferData), ("billing", billingData)]->getJsonFromArrayOfJson
+  [
+    ("payment_method", "bank_transfer"->JSON.Encode.string),
+    ("payment_method_type", "bidv"->JSON.Encode.string),
+    ("payment_method_data", paymentMethodData),
+  ]
+}
+
 let eftBody = () => {
   open Utils
   let eftProviderName = [("provider", "ozow"->JSON.Encode.string)]->getJsonFromArrayOfJson
@@ -914,6 +941,7 @@ let getPaymentMethodType = (paymentMethod, paymentMethodType) =>
 let appendRedirectPaymentMethods = [
   "touch_n_go",
   "momo",
+  "bidv",
   "gcash",
   "kakao_pay",
   "go_pay",
@@ -1003,6 +1031,8 @@ let getPaymentBody = (
   ~blikCode,
   ~paymentExperience: PaymentMethodsRecord.paymentFlow=RedirectToURL,
   ~phoneNumber,
+  ~bankAccountNumber="",
+  ~billingName="",
 ) =>
   switch paymentMethodType {
   | "afterpay_clearpay" => afterpayRedirectionBody()
@@ -1046,6 +1076,7 @@ let getPaymentBody = (
   | "evoucher" =>
     rewardBody(~paymentMethodType)
   | "eft" => eftBody()
+  | "bidv" => bidvBody(~bankAccountNumber, ~billingName)
   | _ => dynamicPaymentBody(paymentMethod, paymentMethodType)
   }
 

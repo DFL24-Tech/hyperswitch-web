@@ -39,7 +39,7 @@ let make = (
   let paymentManagementListValue = Recoil.useRecoilValueFromAtom(
     PaymentUtils.paymentManagementListValue,
   )
-  let {config, themeObj, localeString} = Recoil.useRecoilValueFromAtom(configAtom)
+  let {config, themeObj, localeString, constantString} = Recoil.useRecoilValueFromAtom(configAtom)
   let contextPaymentType = usePaymentType()
   React.useEffect(() => {
     setRequiredFieldsBody(_ => Dict.make())
@@ -475,7 +475,34 @@ let make = (
           | PixKey => <PixPaymentInput fieldType="pixKey" />
           | PixCPF => <PixPaymentInput fieldType="pixCPF" />
           | PixCNPJ => <PixPaymentInput fieldType="pixCNPJ" />
-          | BankAccountNumber | IBAN =>
+          | BankAccountNumber =>
+            <PaymentField
+              fieldName=localeString.formFieldBankAccountNumberLabel
+              setValue={setBankAccountNumber}
+              value=bankAccountNumber
+              onChange={ev => {
+                let value = ReactEvent.Form.target(ev)["value"]
+                setBankAccountNumber(_ => {
+                  isValid: Some(value !== ""),
+                  value,
+                  errorString: value !== "" ? "" : localeString.ibanEmptyText,
+                })
+              }}
+              onBlur={ev => {
+                let value = ReactEvent.Focus.target(ev)["value"]
+                setBankAccountNumber(prev => {
+                  ...prev,
+                  errorString: value !== "" ? "" : localeString.ibanEmptyText,
+                  isValid: Some(value !== ""),
+                })
+              }}
+              type_="text"
+              name="bankAccountNumber"
+              maxLength=34
+              inputRef=bankAccountNumberRef
+              placeholder=constantString.formFieldBankAccountNumberPlaceholder
+            />
+          | IBAN =>
             <PaymentField
               fieldName="IBAN"
               setValue={setBankAccountNumber}

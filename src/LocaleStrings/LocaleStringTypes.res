@@ -203,6 +203,7 @@ type localeStrings = {
   payment_methods_kakao_pay: string,
   payment_methods_gcash: string,
   payment_methods_momo: string,
+  payment_methods_bidv: string,
   payment_methods_touch_n_go: string,
   payment_methods_bizum: string,
   payment_methods_classic: string,

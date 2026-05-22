@@ -215,6 +215,7 @@ let localeStrings: LocaleStringTypes.localeStrings = {
   payment_methods_kakao_pay: `קקאו פיי`,
   payment_methods_gcash: `GCash`,
   payment_methods_momo: `מומו`,
+  payment_methods_bidv: `BIDV`,
   payment_methods_touch_n_go: `Touch N Go`,
   payment_methods_bizum: `ביזום`,
   payment_methods_classic: `מזומן / שובר`,
