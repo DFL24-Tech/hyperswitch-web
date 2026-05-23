@@ -552,6 +552,13 @@ let getPaymentMethodsFields = (~localeString: LocaleStringTypes.localeStrings) =
     miniIcon: None,
   },
   {
+    paymentMethodName: "online_banking_vietnam",
+    icon: Some(icon("online_banking_vietnam", ~size=19)),
+    displayName: localeString.payment_methods_online_banking_vietnam,
+    fields: [Bank, InfoElement],
+    miniIcon: None,
+  },
+  {
     paymentMethodName: "alma",
     icon: Some(icon("alma", ~size=19)),
     displayName: localeString.payment_methods_alma,

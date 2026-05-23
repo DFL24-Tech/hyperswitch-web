@@ -858,6 +858,25 @@ let thailandOBBody = (~bank) => [
   ),
 ]
 
+let vietnamOBBody = (~bank) => [
+  ("payment_method", "bank_redirect"->JSON.Encode.string),
+  ("payment_method_type", "online_banking_vietnam"->JSON.Encode.string),
+  (
+    "payment_method_data",
+    [
+      (
+        "bank_redirect",
+        [
+          (
+            "online_banking_vietnam",
+            [("issuer", bank->JSON.Encode.string)]->Utils.getJsonFromArrayOfJson,
+          ),
+        ]->Utils.getJsonFromArrayOfJson,
+      ),
+    ]->Utils.getJsonFromArrayOfJson,
+  ),
+]
+
 let pazeBody = (~completeResponse) => {
   open Utils
   let pazeCompleteResponse =
@@ -1071,6 +1090,7 @@ let getPaymentBody = (
   | "przelewy24" => p24Body(~email)
   | "online_banking_fpx" => fpxOBBody(~bank)
   | "online_banking_thailand" => thailandOBBody(~bank)
+  | "online_banking_vietnam" => vietnamOBBody(~bank)
   | "revolut_pay" => revolutPayBody()
   | "classic"
   | "evoucher" =>

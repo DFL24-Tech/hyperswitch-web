@@ -209,6 +209,7 @@ type localeStrings = {
   payment_methods_classic: string,
   payment_methods_online_banking_fpx: string,
   payment_methods_online_banking_thailand: string,
+  payment_methods_online_banking_vietnam: string,
   payment_methods_alma: string,
   payment_methods_atome: string,
   payment_methods_multibanco_transfer: string,
