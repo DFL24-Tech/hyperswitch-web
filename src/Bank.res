@@ -520,6 +520,41 @@ let thailandBanks = [
   },
 ]
 
+let vietnamBanks = [
+  {
+    displayName: "NCB Bank",
+    value: "ncb",
+  },
+  {
+    displayName: "Agribank",
+    value: "agribank",
+  },
+  {
+    displayName: "BIDV",
+    value: "bidv",
+  },
+  {
+    displayName: "Vietinbank",
+    value: "vietinbank",
+  },
+  {
+    displayName: "VCB (Vietcombank)",
+    value: "vietcombank",
+  },
+  {
+    displayName: "Techcombank",
+    value: "techcombank",
+  },
+  {
+    displayName: "MB Bank",
+    value: "mbbank",
+  },
+  {
+    displayName: "VPBank",
+    value: "vpbank",
+  },
+]
+
 let getBanks = paymentMethodName => {
   switch paymentMethodName {
   | "ideal" => idealBanks
@@ -529,6 +564,7 @@ let getBanks = paymentMethodName => {
   | "online_banking_slovakia" => slovakiaBanks
   | "online_banking_fpx" => fpxBanks
   | "online_banking_thailand" => thailandBanks
+  | "online_banking_vietnam" => vietnamBanks
   | "przelewy24" => p24Banks
   | _ => []
   }

@@ -624,12 +624,16 @@ let getCountryNames = (list: array<Country.timezoneType>) => {
 }
 
 let getBankNames = (list: Bank.bankList, allBanks: array<string>) => {
-  list->Array.reduce([], (arr, item) => {
-    if allBanks->Array.includes(item.value) {
-      arr->Array.push(item.displayName)->ignore
-    }
-    arr
-  })
+  if allBanks->Array.length === 0 {
+    list->Array.map(item => item.displayName)
+  } else {
+    list->Array.reduce([], (arr, item) => {
+      if allBanks->Array.includes(item.value) {
+        arr->Array.push(item.displayName)->ignore
+      }
+      arr
+    })
+  }
 }
 
 let getBankKeys = (str, banks: Bank.bankList, default) => {

@@ -222,6 +222,7 @@ let localeStrings: LocaleStringTypes.localeStrings = {
   payment_methods_online_banking_fpx: `Banca online FPX`,
   payment_methods_online_banking_thailand: `Banca online Tailandia`,
   payment_methods_alma: `Alma`,
+  payment_methods_online_banking_vietnam: `Online Banking Vietnam`,
   payment_methods_atome: `Atome`,
   payment_methods_multibanco_transfer: `Multibanco`,
   payment_methods_card_redirect: `Tarjeta`,
