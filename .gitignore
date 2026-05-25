@@ -26,3 +26,5 @@ user_data.sh
 *.pem
 # Sentry Auth Token
 .env.sentry-build-plugin
+
+.env.dev

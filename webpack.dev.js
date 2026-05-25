@@ -21,6 +21,9 @@ const devServer = {
   hot: true,
   host: "0.0.0.0",
   port: process.env.PORT || 9050,
+  allowedHosts: process.env.ALLOWED_HOSTS
+    ? process.env.ALLOWED_HOSTS.split(",")
+    : "all",
   historyApiFallback: true,
   proxy: [
     {

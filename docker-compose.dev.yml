@@ -1,0 +1,12 @@
+services:
+  hyperswitch-web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "9050:9050"
+    env_file:
+      - .env.dev
+    environment:
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS:-all}
+    restart: unless-stopped
